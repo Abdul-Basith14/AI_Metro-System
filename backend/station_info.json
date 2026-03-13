@@ -1,0 +1,162 @@
+{
+  "Baiyappanahalli": {
+    "capacity": 1200,
+    "importance": 2
+  },
+  "Swami Vivekananda Road": {
+    "capacity": 1127,
+    "importance": 1
+  },
+  "Indiranagar": {
+    "capacity": 1500,
+    "importance": 2
+  },
+  "Halasuru": {
+    "capacity": 812,
+    "importance": 1
+  },
+  "Trinity": {
+    "capacity": 940,
+    "importance": 1
+  },
+  "MG Road": {
+    "capacity": 2000,
+    "importance": 3
+  },
+  "Cubbon Park": {
+    "capacity": 914,
+    "importance": 1
+  },
+  "Vidhana Soudha": {
+    "capacity": 1600,
+    "importance": 2
+  },
+  "Sir M Visvesvaraya": {
+    "capacity": 1177,
+    "importance": 1
+  },
+  "Majestic": {
+    "capacity": 2500,
+    "importance": 3
+  },
+  "City Railway Station": {
+    "capacity": 1146,
+    "importance": 1
+  },
+  "Magadi Road": {
+    "capacity": 1079,
+    "importance": 1
+  },
+  "Hosahalli": {
+    "capacity": 1102,
+    "importance": 1
+  },
+  "Vijayanagar": {
+    "capacity": 816,
+    "importance": 1
+  },
+  "Attiguppe": {
+    "capacity": 847,
+    "importance": 1
+  },
+  "Deepanjali Nagar": {
+    "capacity": 919,
+    "importance": 1
+  },
+  "Mysore Road": {
+    "capacity": 1108,
+    "importance": 1
+  },
+  "Nagasandra": {
+    "capacity": 1087,
+    "importance": 1
+  },
+  "Dasarahalli": {
+    "capacity": 1166,
+    "importance": 1
+  },
+  "Jalahalli": {
+    "capacity": 1159,
+    "importance": 1
+  },
+  "Peenya Industry": {
+    "capacity": 1014,
+    "importance": 1
+  },
+  "Peenya": {
+    "capacity": 1029,
+    "importance": 1
+  },
+  "Goraguntepalya": {
+    "capacity": 942,
+    "importance": 1
+  },
+  "Yeshwanthpur": {
+    "capacity": 1800,
+    "importance": 3
+  },
+  "Sandal Soap Factory": {
+    "capacity": 1188,
+    "importance": 1
+  },
+  "Mahalakshmi": {
+    "capacity": 1157,
+    "importance": 1
+  },
+  "Rajajinagar": {
+    "capacity": 974,
+    "importance": 1
+  },
+  "Kuvempu Road": {
+    "capacity": 879,
+    "importance": 1
+  },
+  "Srirampura": {
+    "capacity": 1190,
+    "importance": 1
+  },
+  "Mantri Square": {
+    "capacity": 852,
+    "importance": 1
+  },
+  "Chickpet": {
+    "capacity": 1400,
+    "importance": 2
+  },
+  "KR Market": {
+    "capacity": 994,
+    "importance": 1
+  },
+  "National College": {
+    "capacity": 983,
+    "importance": 1
+  },
+  "Lalbagh": {
+    "capacity": 1109,
+    "importance": 1
+  },
+  "South End Circle": {
+    "capacity": 822,
+    "importance": 1
+  },
+  "Jayanagar": {
+    "capacity": 1035,
+    "importance": 1
+  },
+  "RV Road": {
+    "capacity": 863,
+    "importance": 1
+  },
+  "Banashankari": {
+    "capacity": 1500,
+    "importance": 2
+  },
+  "JP Nagar": {
+    "capacity": 840,
+    "importance": 1
+  },
+  "Yelachenahalli": {
+    "capacity": 950,
+    "importance": 1
+  }
+}

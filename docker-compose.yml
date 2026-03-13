@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: bmrcl-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=0
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+    networks:
+      - bmrcl-network
+
+  frontend:
+    build: ./frontend
+    container_name: bmrcl-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - bmrcl-network
+
+networks:
+  bmrcl-network:
+    driver: bridge

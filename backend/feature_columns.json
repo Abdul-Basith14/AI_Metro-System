@@ -1,0 +1,1 @@
+["station_encoded", "station_capacity", "station_importance", "hour", "day_encoded", "is_weekend", "is_holiday", "month", "season_encoded", "weather_encoded", "temperature", "event_encoded", "is_event", "previous_hour_passengers", "hour_sin", "hour_cos", "day_of_week_num"]
