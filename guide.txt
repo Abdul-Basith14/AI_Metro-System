@@ -45,6 +45,10 @@ Option B: Using GitHub Desktop
     SECTION 3: LOCAL SETUP (RECOMMENDED FOR DEVELOPMENT)
 ================================================================================
 
+⚠️ IMPORTANT NOTE: This repository does NOT include pre-trained model files 
+(.pkl files) due to GitHub's file size limits (100 MB max). You must train 
+the model locally on your first setup. See STEP 3 below for details.
+
 STEP 1: Create and Activate Virtual Environment
 -----------------------------------------------
 
@@ -87,8 +91,11 @@ Verify installation:
    pip list
 
 
-STEP 3: Train the Model (If needed)
------------------------------------
+STEP 3: Train the Model (IMPORTANT - Required for First Time Setup)
+-----------------------------------------------------------------
+
+⚠️ IMPORTANT: The trained model files (.pkl) are NOT included in the repository 
+due to GitHub's file size limits. You MUST regenerate them locally.
 
 Navigate to backend folder (if not already there):
    cd backend
@@ -97,12 +104,28 @@ Train the prediction model:
    python train_model.py
 
 This will:
-   - Load the passenger data
+   - Load the passenger data (metro_passenger_data.csv)
    - Train the machine learning model
-   - Save the trained model and encoders
-   - Display model accuracy metrics
+   - Save the trained model and encoders (.pkl files):
+      * passenger_prediction_model.pkl
+      * day_encoder.pkl
+      * event_encoder.pkl
+      * season_encoder.pkl
+      * station_encoder.pkl
+      * weather_encoder.pkl
+   - Display model accuracy metrics (~97% accuracy expected)
 
-Note: This step is optional if trained models already exist.
+Expected output:
+   Training model on historical data...
+   Model training completed successfully!
+   Model saved as passenger_prediction_model.pkl
+   Encoder saved as day_encoder.pkl
+   ...
+
+⏱️ Time required: 2-5 minutes depending on your system
+
+NOTE: You MUST run this step before starting the backend server, otherwise 
+the API will not be able to make predictions.
 
 
 STEP 4: Start the Backend Server
@@ -155,7 +178,55 @@ Open your web browser and navigate to:
 You should see the BMRCL Passenger Demand Prediction Dashboard!
 
 ================================================================================
-    SECTION 4: DOCKER SETUP (ALTERNATIVE - CONTAINERIZED DEPLOYMENT)
+    SECTION 4: REGENERATING MODEL FILES (AFTER CLONING)
+================================================================================
+
+Since the trained model files (.pkl) are not included in the repository due to 
+GitHub's file size limits, you must regenerate them after cloning:
+
+STEP 1: Navigate to Backend Directory
+--------------------------------------
+cd backend
+
+STEP 2: Run the Training Script
+--------------------------------
+python train_model.py
+
+STEP 3: Wait for Training to Complete
+--------------------------------------
+Expected output:
+   Loading data from metro_passenger_data.csv...
+   Preprocessing data...
+   Training model...
+   Model accuracy: 97.15%
+   Saving model...
+   Training completed successfully!
+
+STEP 4: Verify Generated Files
+-------------------------------
+Check that these files now exist in the backend/ directory:
+   ✓ passenger_prediction_model.pkl (main ML model)
+   ✓ day_encoder.pkl
+   ✓ event_encoder.pkl
+   ✓ season_encoder.pkl
+   ✓ station_encoder.pkl
+   ✓ weather_encoder.pkl
+
+STEP 5: Ready to Use!
+---------------------
+Now you can start the backend server:
+   python app.py
+
+The API will now be able to make predictions using the trained model.
+
+NOTES:
+   - Training takes 2-5 minutes depending on your system
+   - This only needs to be done once after cloning
+   - You should NOT commit these .pkl files to git (they're in .gitignore)
+   - If you update the data (metro_passenger_data.csv), re-run this step
+
+================================================================================
+    SECTION 5: DOCKER SETUP (ALTERNATIVE - CONTAINERIZED DEPLOYMENT)
 ================================================================================
 
 If you prefer using Docker instead of local setup:
@@ -176,6 +247,7 @@ docker-compose up --build
 This will:
    - Build the backend container (Flask API)
    - Build the frontend container (React app)
+   - Train the model automatically in the container
    - Start both services automatically
    - Create a network for communication
 
@@ -194,8 +266,15 @@ To remove containers and networks:
    docker-compose down
 
 ================================================================================
-    SECTION 5: TROUBLESHOOTING
+    SECTION 6: TROUBLESHOOTING
 ================================================================================
+
+PROBLEM: "FileNotFoundError: No such file or directory: 'passenger_prediction_model.pkl'"
+SOLUTION:
+   - The model files are NOT in the repository (GitHub file size limit)
+   - You MUST train the model first: cd backend && python train_model.py
+   - Wait for training to complete (2-5 minutes)
+   - Restart the backend server after training
 
 PROBLEM: "Python is not recognized as an internal or external command"
 SOLUTION: 
@@ -242,7 +321,7 @@ SOLUTION:
    - Check internet connection
 
 ================================================================================
-    SECTION 6: PROJECT STRUCTURE OVERVIEW
+    SECTION 7: PROJECT STRUCTURE OVERVIEW
 ================================================================================
 
 AI_Metro_Ticket/
@@ -266,7 +345,7 @@ AI_Metro_Ticket/
 └── guide.txt                  # This file
 
 ================================================================================
-    SECTION 7: API ENDPOINTS (BACKEND)
+    SECTION 8: API ENDPOINTS (BACKEND)
 ================================================================================
 
 Once the backend is running, you can access:
@@ -281,7 +360,7 @@ Key Endpoints:
 For detailed API documentation, see backend/README.md
 
 ================================================================================
-    SECTION 8: ENVIRONMENT VARIABLES
+    SECTION 9: ENVIRONMENT VARIABLES
 ================================================================================
 
 For development, the following are set automatically:
@@ -293,7 +372,7 @@ For production deployment, modify these in:
    - frontend: vite.config.js or .env file
 
 ================================================================================
-    SECTION 9: DEVELOPMENT TIPS
+    SECTION 10: DEVELOPMENT TIPS
 ================================================================================
 
 1. HOT RELOAD:
@@ -315,7 +394,7 @@ For production deployment, modify these in:
    - Update styling in frontend/src/index.css
 
 ================================================================================
-    SECTION 10: DEACTIVATING VIRTUAL ENVIRONMENT
+    SECTION 11: DEACTIVATING VIRTUAL ENVIRONMENT
 ================================================================================
 
 When finished developing, deactivate the virtual environment:
@@ -327,15 +406,18 @@ On macOS/Linux:
    deactivate
 
 ================================================================================
-    QUICK REFERENCE COMMANDS
+    SECTION 12: QUICK REFERENCE COMMANDS
 ================================================================================
+
+# First Time Setup - Train the Model (REQUIRED!)
+cd backend
+python train_model.py
 
 # Backend Setup
 python -m venv venv
 venv\Scripts\activate (Windows) or source venv/bin/activate (Mac/Linux)
 cd backend
 pip install -r requirements.txt
-python train_model.py (optional)
 python app.py
 
 # Frontend Setup (in new terminal)
@@ -343,7 +425,7 @@ cd frontend
 npm install
 npm run dev
 
-# Docker Option
+# Docker Option (includes automatic model training)
 docker-compose up --build
 docker-compose down
 
@@ -353,7 +435,7 @@ source venv/bin/activate (Mac/Linux)
 deactivate (exit virtual environment)
 
 ================================================================================
-    SUPPORT & DOCUMENTATION
+    SECTION 13: SUPPORT & DOCUMENTATION
 ================================================================================
 
 For more information, see:
@@ -364,7 +446,7 @@ For more information, see:
 
 ================================================================================
 
-Happy coding! If you encounter any issues, check Section 5 (Troubleshooting)
+Happy coding! If you encounter any issues, check Section 6 (Troubleshooting)
 or review the detailed documentation files mentioned above.
 
 ================================================================================
