@@ -1,0 +1,370 @@
+================================================================================
+    BMRCL PASSENGER DEMAND PREDICTION SYSTEM - INSTALLATION & SETUP GUIDE
+================================================================================
+
+Welcome! This guide will help you set up and run the Metro Ticket Prediction 
+project on your local machine.
+
+================================================================================
+    SECTION 1: SYSTEM REQUIREMENTS
+================================================================================
+
+Before you start, ensure you have the following installed:
+
+1. PYTHON 3.8 or higher
+   - Download from: https://www.python.org/downloads/
+   - Verify installation: python --version
+
+2. NODE.JS (v16 or higher) & NPM
+   - Download from: https://nodejs.org/
+   - Verify installation: node --version && npm --version
+
+3. GIT (optional, for cloning the repository)
+   - Download from: https://git-scm.com/
+
+4. DOCKER & DOCKER COMPOSE (optional, for containerized deployment)
+   - Download from: https://www.docker.com/products/docker-desktop/
+
+================================================================================
+    SECTION 2: CLONE THE REPOSITORY
+================================================================================
+
+Option A: Using Git
+-------------------
+git clone <repository-url>
+cd AI_Metro_Ticket
+
+Option B: Using GitHub Desktop
+-------------------------------
+- Open GitHub Desktop
+- Click "File" → "Clone Repository"
+- Enter the repository URL
+- Choose local path and click "Clone"
+
+================================================================================
+    SECTION 3: LOCAL SETUP (RECOMMENDED FOR DEVELOPMENT)
+================================================================================
+
+STEP 1: Create and Activate Virtual Environment
+-----------------------------------------------
+
+On Windows (Command Prompt):
+   python -m venv venv
+   venv\Scripts\activate
+
+On Windows (PowerShell):
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   
+   Note: If you get execution policy error, run:
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+On macOS/Linux:
+   python3 -m venv venv
+   source venv/bin/activate
+
+You should see (venv) at the beginning of your terminal prompt when activated.
+
+
+STEP 2: Install Backend Dependencies
+-------------------------------------
+
+Navigate to the backend folder:
+   cd backend
+
+Install Python packages:
+   pip install -r requirements.txt
+
+Expected packages to install:
+   - Flask 3.0.0+ (Web framework)
+   - Flask-CORS (Cross-Origin Resource Sharing)
+   - Pandas (Data manipulation)
+   - NumPy (Numerical computing)
+   - Scikit-learn (Machine learning)
+   - Joblib (Model serialization)
+
+Verify installation:
+   pip list
+
+
+STEP 3: Train the Model (If needed)
+-----------------------------------
+
+Navigate to backend folder (if not already there):
+   cd backend
+
+Train the prediction model:
+   python train_model.py
+
+This will:
+   - Load the passenger data
+   - Train the machine learning model
+   - Save the trained model and encoders
+   - Display model accuracy metrics
+
+Note: This step is optional if trained models already exist.
+
+
+STEP 4: Start the Backend Server
+--------------------------------
+
+While in the backend folder, run:
+   python app.py
+
+Expected output:
+   * Running on http://127.0.0.1:5000
+   * Press CTRL+C to quit
+
+Leave this terminal running. The backend is now active on port 5000.
+
+
+STEP 5: Install Frontend Dependencies (New Terminal)
+---------------------------------------------------
+
+Open a NEW terminal/command prompt and navigate to the frontend folder:
+   cd frontend
+
+Install Node.js packages:
+   npm install
+
+This will install React, Vite, and all dependencies listed in package.json.
+
+Verify installation:
+   npm list
+
+
+STEP 6: Start the Frontend Development Server
+--------------------------------------------
+
+While in the frontend folder, run:
+   npm run dev
+
+Expected output:
+   ➜  Local:   http://localhost:5173/
+   ➜  press h + enter to show help
+
+The frontend is now running on http://localhost:5173
+
+
+STEP 7: Access the Application
+------------------------------
+
+Open your web browser and navigate to:
+   http://localhost:5173
+
+You should see the BMRCL Passenger Demand Prediction Dashboard!
+
+================================================================================
+    SECTION 4: DOCKER SETUP (ALTERNATIVE - CONTAINERIZED DEPLOYMENT)
+================================================================================
+
+If you prefer using Docker instead of local setup:
+
+STEP 1: Verify Docker Installation
+-----------------------------------
+docker --version
+docker-compose --version
+
+STEP 2: Navigate to Project Root
+--------------------------------
+cd AI_Metro_Ticket
+
+STEP 3: Build and Start Containers
+-----------------------------------
+docker-compose up --build
+
+This will:
+   - Build the backend container (Flask API)
+   - Build the frontend container (React app)
+   - Start both services automatically
+   - Create a network for communication
+
+STEP 4: Access the Application
+------------------------------
+Open your web browser and navigate to:
+   http://localhost:3000
+
+Both backend (http://localhost:5000) and frontend are now running in containers.
+
+STEP 5: Stop the Application
+----------------------------
+Press CTRL+C in the terminal
+
+To remove containers and networks:
+   docker-compose down
+
+================================================================================
+    SECTION 5: TROUBLESHOOTING
+================================================================================
+
+PROBLEM: "Python is not recognized as an internal or external command"
+SOLUTION: 
+   - Ensure Python is installed and added to PATH
+   - Restart your terminal
+   - Use 'python3' instead of 'python' on macOS/Linux
+
+PROBLEM: "pip: command not found"
+SOLUTION:
+   - Ensure you're in the virtual environment: activate venv first
+   - On Windows, try: python -m pip install -r requirements.txt
+
+PROBLEM: "npm: command not found"
+SOLUTION:
+   - Ensure Node.js is installed: https://nodejs.org/
+   - Restart your terminal after installation
+
+PROBLEM: "Port 5000 is already in use" (backend)
+SOLUTION:
+   - Find process using port 5000 and terminate it, OR
+   - Modify app.py to use a different port (change app.run(port=5000))
+
+PROBLEM: "Port 3000 or 5173 is already in use"
+SOLUTION:
+   - Find process using the port and terminate it, OR
+   - Modify configuration files to use different ports
+
+PROBLEM: "Module not found" error when running backend
+SOLUTION:
+   - Ensure virtual environment is activated
+   - Ensure you ran: pip install -r requirements.txt
+   - Check spelling of module names in requirements.txt
+
+PROBLEM: "Cannot connect to backend from frontend"
+SOLUTION:
+   - Ensure backend server is running on http://localhost:5000
+   - Check CORS settings in backend app.py
+   - Verify firewall isn't blocking connections
+
+PROBLEM: "npm install takes too long or fails"
+SOLUTION:
+   - Try clearing npm cache: npm cache clean --force
+   - Try again: npm install
+   - Check internet connection
+
+================================================================================
+    SECTION 6: PROJECT STRUCTURE OVERVIEW
+================================================================================
+
+AI_Metro_Ticket/
+├── backend/                    
+│   ├── app.py                 # Main Flask API server
+│   ├── train_model.py         # Model training script
+│   ├── predict.py             # Prediction utility
+│   ├── requirements.txt       # Python dependencies
+│   └── README.md              # Backend documentation
+│
+├── frontend/                   
+│   ├── src/
+│   │   ├── App.jsx            # Main dashboard component
+│   │   ├── main.jsx           # Entry point
+│   │   └── index.css          # Styles
+│   ├── package.json           # Node.js dependencies
+│   ├── vite.config.js         # Vite configuration
+│   └── README.md              # Frontend documentation
+│
+├── docker-compose.yml         # Docker orchestration
+└── guide.txt                  # This file
+
+================================================================================
+    SECTION 7: API ENDPOINTS (BACKEND)
+================================================================================
+
+Once the backend is running, you can access:
+
+Base URL: http://localhost:5000
+
+Key Endpoints:
+   POST /predict            - Make predictions
+   GET  /health            - Check API health
+   GET  /model-info        - Get model information
+
+For detailed API documentation, see backend/README.md
+
+================================================================================
+    SECTION 8: ENVIRONMENT VARIABLES
+================================================================================
+
+For development, the following are set automatically:
+   FLASK_ENV=development
+   VITE_API_URL=http://localhost:5000
+
+For production deployment, modify these in:
+   - backend: app.py or environment settings
+   - frontend: vite.config.js or .env file
+
+================================================================================
+    SECTION 9: DEVELOPMENT TIPS
+================================================================================
+
+1. HOT RELOAD:
+   - Frontend: Changes to React files auto-refresh in browser
+   - Backend: Restart Flask server to see changes
+
+2. DEBUGGING:
+   - Backend: Check terminal output for Flask errors
+   - Frontend: Open browser Developer Console (F12)
+
+3. DATA UPDATES:
+   - Update metro_passenger_data.csv in backend/
+   - Re-run: python train_model.py
+   - Restart backend: python app.py
+
+4. CUSTOMIZATION:
+   - Edit dashboard components in frontend/src/
+   - Modify API logic in backend/app.py
+   - Update styling in frontend/src/index.css
+
+================================================================================
+    SECTION 10: DEACTIVATING VIRTUAL ENVIRONMENT
+================================================================================
+
+When finished developing, deactivate the virtual environment:
+
+On Windows:
+   venv\Scripts\deactivate
+
+On macOS/Linux:
+   deactivate
+
+================================================================================
+    QUICK REFERENCE COMMANDS
+================================================================================
+
+# Backend Setup
+python -m venv venv
+venv\Scripts\activate (Windows) or source venv/bin/activate (Mac/Linux)
+cd backend
+pip install -r requirements.txt
+python train_model.py (optional)
+python app.py
+
+# Frontend Setup (in new terminal)
+cd frontend
+npm install
+npm run dev
+
+# Docker Option
+docker-compose up --build
+docker-compose down
+
+# Virtual Environment
+venv\Scripts\activate (Windows)
+source venv/bin/activate (Mac/Linux)
+deactivate (exit virtual environment)
+
+================================================================================
+    SUPPORT & DOCUMENTATION
+================================================================================
+
+For more information, see:
+   - PROJECT_README.md (Project overview)
+   - backend/README.md (Backend documentation)
+   - frontend/README.md (Frontend documentation)
+   - IMPLEMENTATION_SUMMARY.md (Complete system details)
+
+================================================================================
+
+Happy coding! If you encounter any issues, check Section 5 (Troubleshooting)
+or review the detailed documentation files mentioned above.
+
+================================================================================
